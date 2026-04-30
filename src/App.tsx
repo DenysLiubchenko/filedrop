@@ -20,8 +20,8 @@ function App() {
   const handleFileDrop = async (droppedFiles: File[]) => {
     for (const f of droppedFiles) {
       await api.uploadFile(f, selectedFolderId, [], 'user-1');
+      refresh();
     }
-    refresh();
   };
   const handleSearchByTag = (tag: string) => {
     setActivePage('files');

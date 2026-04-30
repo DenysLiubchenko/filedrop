@@ -89,7 +89,7 @@ const FolderTree: React.FC<FolderTreeProps> = ({ selectedFolderId, onSelectFolde
           fontWeight: selectedFolderId === null ? 600 : 400, marginBottom: 4,
         }}
       >
-        🏠 All Files
+        🏠 Root
       </div>
 
       {buildTree(null).map(f => renderFolder(f, 0))}
