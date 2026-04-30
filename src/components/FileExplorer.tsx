@@ -161,6 +161,7 @@ const FileExplorer: React.FC<FileExplorerProps> = ({ selectedFolderId, refreshKe
               <td style={{ padding: 8 }}>{new Date(file.updatedAt).toLocaleDateString()}</td>
               <td style={{ padding: 8 }}>
                 <div style={{ display: 'flex', gap: 4 }} onClick={e => e.stopPropagation()}>
+                  <button onClick={() => api.downloadFile(file.id)} title="Download" style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4 }}>⬇️</button>
                   <button onClick={() => { setRenameId(file.id); setRenameValue(file.name); }} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4 }}>✏️</button>
                   <button onClick={() => handleDelete(file)} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4, background: '#e74c3c' }}>🗑</button>
                   <select onChange={(e) => { if (e.target.value !== '') handleMove(file.id, e.target.value === 'null' ? null : e.target.value); e.target.value = ''; }}
@@ -184,7 +185,10 @@ const FileExplorer: React.FC<FileExplorerProps> = ({ selectedFolderId, refreshKe
         <div style={{ marginTop: 20, background: '#f8f9fa', borderRadius: 8, padding: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: 0 }}>📄 {selectedFile.name}</h3>
-            <button onClick={() => setSelectedFile(null)} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 4, background: '#999' }}>Close</button>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button onClick={() => api.downloadFile(selectedFile.id)} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 4, background: '#004080', color: '#fff' }}>⬇️ Download</button>
+              <button onClick={() => setSelectedFile(null)} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 4, background: '#999' }}>Close</button>
+            </div>
           </div>
           <p style={{ color: '#666', fontSize: 13, margin: '4px 0' }}>
             {formatSize(selectedFile.size)} • {selectedFile.mimeType} • Created by {selectedFile.createdBy} • {new Date(selectedFile.createdAt).toLocaleString()}
